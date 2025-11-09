@@ -81,29 +81,27 @@ class AddressBook(UserDict):
                     upcoming.setdefault(weekday, []).append(record.name.value)
 
         if not upcoming:
-            return "🎂 No birthdays in the next 7 days."
+            return "No birthdays in the next 7 days."
 
-        result = ["🎉 Upcoming birthdays:"]
+        result = ["Upcoming birthdays:"]
         for day, names in sorted(upcoming.items()):
             result.append(f"  {day}: {', '.join(names)}")
         return "\n".join(result)
 
-def input_error(func):        # Декоратор для ошибок 
+def input_error(func):         
     def wrapper(*args, **kwargs):
         try:
             return func(*args, **kwargs)
         except ValueError as e:
-            return f"❌ {e}"
+            return f"{e}"
         except IndexError:
-            return "⚠️ Not enough arguments. Please check your input."
+            return "Not enough arguments. Please check your input."
         except Exception as e:
-            return f"❌ Unexpected error: {e}"
+            return f"Unexpected error: {e}"
     return wrapper
 
 
-# === Парсер ===
-
-def parse_input(user_input):
+def parse_input(user_input): #Розбиває введений рядок користувача на команду та аргументи.
     parts = user_input.strip().split()
     if not parts:
         return "", []
@@ -113,7 +111,7 @@ def parse_input(user_input):
 
 
 @input_error
-def add_contact(args, book: AddressBook):
+def add_contact(args, book: AddressBook): #Додає новий контакт
     if len(args) < 2:
         return "Command 'add' expects 2 arguments: <name: str> <phone: 10 digits>"
     name, phone = args[0], args[1]
@@ -143,7 +141,7 @@ def change_contact(args, book: AddressBook):
 @input_error
 def show_phone(args, book: AddressBook):
     if len(args) < 1:
-        return "ℹCommand 'phone' expects 1 argument: <name: str>"
+        return "Command 'phone' expects 1 argument: <name: str>"
     name = args[0]
     record = book.find(name)
     if not record:
